@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PurchaseOrder>
+  <OrderHeader>
+    <OrderId>PO-2026-0042</OrderId>
+    <VendorId>VEND-1008</VendorId>
+    <Currency>USD</Currency>
+    <OrderDate>2026-12-15</OrderDate>
+  </OrderHeader>
+  <OrderItems>
+    <Item>
+      <LineNumber>0010</LineNumber>
+      <MaterialCode>MAT-501</MaterialCode>
+      <Quantity>2</Quantity>
+      <UnitPrice>450.00</UnitPrice>
+    </Item>
+    <Item>
+      <LineNumber>0020</LineNumber>
+      <MaterialCode>MAT-509</MaterialCode>
+      <Quantity>1</Quantity>
+      <UnitPrice>300.00</UnitPrice>
+    </Item>
+  </OrderItems>
+</PurchaseOrder>

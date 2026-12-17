@@ -3,11 +3,10 @@
   <Period>2026-12</Period>
   <Currency>USD</Currency>
   <AccrualLine>
-    <DocumentId>ACC-1001</DocumentId>
+    <DocumentId>ACC-1003</DocumentId>
     <CostCenter>CC-ENG-01</CostCenter>
-    <VendorCode>VEND-1008</VendorCode>
-    <Amount>1250.50</Amount>
-    <OptionalNote></OptionalNote>
+    <VendorCode>VEND-1015</VendorCode>
+    <Amount>449.50</Amount>
   </AccrualLine>
   <AccrualLine>
     <DocumentId>ACC-1002</DocumentId>
@@ -17,9 +16,17 @@
     <OptionalNote/>
   </AccrualLine>
   <AccrualLine>
-    <DocumentId>ACC-1003</DocumentId>
+    <DocumentId>ACC-1004</DocumentId>
+    <CostCenter>CC-OPS-03</CostCenter>
+    <VendorCode>VEND-3099</VendorCode>
+    <Amount>0.00</Amount>
+    <OptionalNote>Zero amount line to be filtered out</OptionalNote>
+  </AccrualLine>
+  <AccrualLine>
+    <DocumentId>ACC-1001</DocumentId>
     <CostCenter>CC-ENG-01</CostCenter>
-    <VendorCode>VEND-1015</VendorCode>
-    <Amount>449.50</Amount>
+    <VendorCode>VEND-1008</VendorCode>
+    <Amount>1250.50</Amount>
+    <OptionalNote></OptionalNote>
   </AccrualLine>
 </AccrualReport>
