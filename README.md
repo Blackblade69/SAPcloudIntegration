@@ -1,141 +1,56 @@
-# SAPcloudIntegration
-My SAP CPI Integration projects
-# SAP Cloud Integration Portfolio
+# SAP Cloud Integration (CPI) Portfolio
 
-Welcome to my SAP Integration portfolio.
-
-This repository contains hands-on SAP Cloud Platform Integration (SAP CPI) projects, integration scenarios, mappings, Groovy scripts, API integrations, and supporting documentation that demonstrate my practical experience in enterprise integration.
-
-I have worked on SAP CPI-based integrations involving REST/SOAP APIs, SFTP, SAP Business ByDesign, Salesforce, Basware, NovumIP, Memotech and other enterprise systems.
+A collection of NDA-safe, reusable **SAP BTP Integration Suite (Cloud Integration / CPI)** Groovy scripts, XSLT transformations, enterprise iFlow architecture blueprints, Postman API test kits, and production support runbooks using mock/synthetic schemas.
 
 ---
 
-## About Me
+## Technical Focus
 
-**SAP CPI / Integration Consultant**
-
-- 4+ years of experience in Application Management and Enterprise Integration
-- Hands-on experience with SAP Cloud Integration (CPI)
-- Experience supporting and developing enterprise integration flows
-- Experience with API testing, data transformation, mappings and integration monitoring
-- Experience working with SAP Data Services (SAP DS)
-- Strong interest in integration architecture, automation and cloud technologies
-
-### Technical Skills
-
-| Area | Technologies |
-|---|---|
-| Integration | SAP CPI, SAP Integration Suite, SAP DS |
-| APIs | REST, SOAP, HTTP |
-| Adapters | SFTP, HTTP, SOAP, Salesforce |
-| Mapping | Message Mapping, XSLT, XPath, XSD |
-| Scripting | Groovy |
-| Data Formats | XML, JSON, CSV |
-| API Testing | Postman |
-| Protocols | HTTP, HTTPS, SFTP |
-| Other | SQL, Python, Git, GitHub |
+| Area | Technologies & Patterns |
+| :--- | :--- |
+| **SAP Integration Platforms** | SAP BTP Integration Suite (Cloud Integration / CPI), SAP CPI-DS |
+| **Adapters & Protocols** | REST, SOAP, OData, SFTP, HTTP, Mail |
+| **Scripting & Mapping** | Groovy Scripting, Graphical Message Mappings, XSLT, Value Mappings |
+| **Integration Patterns** | Multicast, Join, Gather, Content Modifier, Exception Subprocesses, Data Stores, Real-Time & Batch Flows |
+| **Data Formats & Security** | XML, JSON, CSV, Flat Files, IDocs, OAuth 2.0, Basic Auth, Keystore / Client Certificates, SFTP Security |
+| **Testing & Lifecycle** | Postman, Azure Blob Storage, Git Versioning, Manual Transport Export/Import |
 
 ---
 
-# Projects
+## Repository Contents
 
-## 1. Salesforce → Basware Payment Request Integration
+### 1. Groovy Scripts ([`groovy-scripts/`](./groovy-scripts/))
+- [`01_json_to_xml_transform.groovy`](./groovy-scripts/01_json_to_xml_transform.groovy) — Converts incoming JSON purchase orders into structured XML using `JsonSlurper` and `MarkupBuilder`.
+- [`02_employee_delta_comparison.groovy`](./groovy-scripts/02_employee_delta_comparison.groovy) — Compares parallel employee snapshots to classify `NEW`, `INACTIVE`, and `ON_LEAVE` records.
+- [`03_dynamic_odata_filter_window.groovy`](./groovy-scripts/03_dynamic_odata_filter_window.groovy) — Builds dynamic UTC ISO-8601 `$filter` windows for scheduled 15-minute batch jobs and timestamped export filenames.
+- [`04_mpl_attachment_and_error_logger.groovy`](./groovy-scripts/04_mpl_attachment_and_error_logger.groovy) — Captures exception metadata, writes Message Processing Log (MPL) attachments, and builds structured alert JSON.
+- [`samples/`](./groovy-scripts/samples/) — Synthetic mock JSON payloads (`mock_order.json`, `mock_employees_prev.json`, `mock_employees_curr.json`).
 
-Enterprise integration for transferring payment request information between Salesforce and Basware.
+### 2. XSLT Mappings ([`xslt-mappings/`](./xslt-mappings/))
+- [`01_strip_empty_nodes_and_namespaces.xsl`](./xslt-mappings/01_strip_empty_nodes_and_namespaces.xsl) — Removes empty leaf nodes and strips XML namespaces prior to downstream mapping.
+- [`02_group_accrual_lines_by_cost_center.xsl`](./xslt-mappings/02_group_accrual_lines_by_cost_center.xsl) — Aggregates financial accrual line items by `CostCenter` using XSLT 1.0 Muenchian grouping.
+- [`samples/mock_accrual_input.xml`](./xslt-mappings/samples/mock_accrual_input.xml) — Mock XML test input for XSLT validation.
 
-### Key Activities
+### 3. Enterprise Integration Patterns ([`integration-patterns/`](./integration-patterns/))
+- [`01_multicast_join_gather.md`](./integration-patterns/01_multicast_join_gather.md) — Parallel Multicast -> Join -> Gather employee data comparison flow.
+- [`02_odata_pagination_to_cloud_storage.md`](./integration-patterns/02_odata_pagination_to_cloud_storage.md) — Scheduled OData delta polling with pagination, XSLT aggregation, and cloud storage export.
+- [`03_exception_subprocess_and_retry.md`](./integration-patterns/03_exception_subprocess_and_retry.md) — Exception Subprocess error handling, Data Store retry queues, and support alerting.
 
-- Developed and supported SAP CPI integration flows
-- Implemented field-to-field message mappings
-- Worked with XML/JSON payload transformations
-- Implemented data formatting and transformation logic
-- Tested APIs using Postman
-- Troubleshot integration failures using CPI Message Monitoring
-- Worked on decimal and financial data formatting requirements
-
-### Technologies
-
-`SAP CPI` `Salesforce` `Basware` `REST/HTTP` `Message Mapping` `Postman`
-
----
-
-## 2. SAP Business ByDesign → DAP / BI Integration
-
-Integration for extracting supplier and business data from SAP Business ByDesign and delivering it to downstream analytics platforms.
-
-### Key Activities
-
-- Developed SAP CPI interfaces for SAP Business ByDesign
-- Worked with API-based data extraction
-- Implemented transformation and mapping logic
-- Handled XML/JSON data transformation
-- Integrated with downstream cloud storage / analytics platforms
-- Supported monitoring and troubleshooting of production interfaces
-
-### Technologies
-
-`SAP CPI` `SAP Business ByDesign` `REST/OData` `XML` `JSON` `Azure`
+### 4. API Testing & Production Operations
+- [`postman/sap_cpi_oauth_odata_collection.json`](./postman/sap_cpi_oauth_odata_collection.json) — Postman v2.1 collection demonstrating OAuth 2.0 Client Credentials token retrieval and endpoint assertions.
+- [`postman/environment.template.json`](./postman/environment.template.json) — Sanitized Postman environment template with placeholder variables (no credentials stored).
+- [`CPI_PRODUCTION_RUNBOOK.md`](./CPI_PRODUCTION_RUNBOOK.md) — Production troubleshooting matrix for `401/403`, `429`, SFTP, SSL Keystore, and payload parsing failures.
 
 ---
 
-## 3. NovumIP ↔ Memotech Patent Data Integration
+## Standard iFlow Processing Blueprint
 
-Integration supporting automated synchronization of patent-related information between enterprise patent management systems.
-
-### Key Activities
-
-- Developed and supported SAP CPI integration flows
-- Worked with SFTP-based file processing
-- Processed CSV files and transformed them into XML
-- Implemented XSD-based data structures
-- Used Message Mapping and XSLT for data transformation
-- Worked with API-based communication
-- Troubleshot data mapping and interface failures
-- Supported scheduler and adapter-related issues
-
-### Technologies
-
-`SAP CPI` `SFTP` `CSV` `XML` `XSD` `XSLT` `Message Mapping`
-
----
-
-## 4. Automated Accrual Reporting Integration
-
-Developed an automated integration solution for transferring accrual-related information between enterprise systems.
-
-### Key Activities
-
-- Designed SAP CPI integration flows
-- Implemented data extraction and transformation
-- Worked with scheduled interfaces
-- Implemented mappings and data validations
-- Monitored message processing and handled integration failures
-
-### Technologies
-
-`SAP CPI` `XML` `Message Mapping` `SFTP` `HTTP`
-
----
-
-# SAP CPI Concepts Demonstrated
-
-This repository contains examples covering common SAP CPI development and support activities.
-
-### Integration Flow
-
-```text
-Sender
-   ↓
-Start Event
-   ↓
-Content Modifier
-   ↓
-Request Reply
-   ↓
-Receiver Adapter
-   ↓
-Message Mapping / Transformation
-   ↓
-Receiver
-   ↓
-End
+```mermaid
+flowchart LR
+    A["Sender (HTTPS / Timer / SFTP)"] --> B["Content Modifier"]
+    B --> C["Request Reply (OData / REST / SOAP)"]
+    C --> D["Mapping / Groovy / XSLT"]
+    D --> E["Receiver Adapter (REST / SFTP / Blob / Mail)"]
+    E --> F["End"]
+    D -.->|Error| G["Exception Subprocess + MPL Log + Alert"]
+```
