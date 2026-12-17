@@ -1,0 +1,22 @@
+{
+  "orderId": "PO-2026-0042",
+  "vendorId": "VEND-1008",
+  "currency": "USD",
+  "orderDate": "2026-12-15",
+  "items": [
+    {
+      "lineNumber": "0010",
+      "materialCode": "MAT-501",
+      "description": "Cloud Compute Subscription",
+      "quantity": 2,
+      "unitPrice": 450.00
+    },
+    {
+      "lineNumber": "0020",
+      "materialCode": "MAT-509",
+      "description": "API Gateway Add-on",
+      "quantity": 1,
+      "unitPrice": 300.00
+    }
+  ]
+}

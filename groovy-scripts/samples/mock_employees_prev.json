@@ -1,0 +1,23 @@
+[
+  {
+    "employeeId": "EMP001",
+    "name": "Aarav Mehta",
+    "department": "Engineering",
+    "status": "ACTIVE",
+    "leaveDays": 0
+  },
+  {
+    "employeeId": "EMP002",
+    "name": "Priya Nair",
+    "department": "Finance",
+    "status": "ACTIVE",
+    "leaveDays": 0
+  },
+  {
+    "employeeId": "EMP003",
+    "name": "Rohan Verma",
+    "department": "Operations",
+    "status": "ACTIVE",
+    "leaveDays": 12
+  }
+]

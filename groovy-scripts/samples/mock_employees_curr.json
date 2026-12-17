@@ -1,0 +1,34 @@
+[
+  {
+    "employeeId": "EMP001",
+    "name": "Aarav Mehta",
+    "department": "Engineering",
+    "status": "ACTIVE",
+    "leaveDays": 0,
+    "updatedAt": "2026-12-15T08:00:00Z"
+  },
+  {
+    "employeeId": "EMP002",
+    "name": "Priya Nair",
+    "department": "Finance",
+    "status": "INACTIVE",
+    "leaveDays": 0,
+    "updatedAt": "2026-12-15T09:15:00Z"
+  },
+  {
+    "employeeId": "EMP003",
+    "name": "Rohan Verma",
+    "department": "Operations",
+    "status": "ON_LEAVE",
+    "leaveDays": 45,
+    "updatedAt": "2026-12-15T10:30:00Z"
+  },
+  {
+    "employeeId": "EMP004",
+    "name": "Sneha Kulkarni",
+    "department": "Platform",
+    "status": "ACTIVE",
+    "leaveDays": 0,
+    "updatedAt": "2026-12-15T11:00:00Z"
+  }
+]
