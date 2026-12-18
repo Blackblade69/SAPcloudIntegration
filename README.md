@@ -1,6 +1,6 @@
 # SAP Cloud Integration (CPI) Portfolio
 
-A collection of NDA-safe, reusable **SAP BTP Integration Suite (Cloud Integration / CPI)** Groovy scripts, XSLT transformations, enterprise iFlow architecture blueprints, Postman API test kits, and production support runbooks using mock/synthetic schemas.
+A practical, NDA-safe collection of **SAP BTP Integration Suite (Cloud Integration / CPI)** Groovy scripts, XSLT transformations, iFlow pattern notes, Postman test requests, and everyday support checklists using synthetic mock payloads.
 
 ---
 
@@ -20,26 +20,29 @@ A collection of NDA-safe, reusable **SAP BTP Integration Suite (Cloud Integratio
 ## Repository Contents
 
 ### 1. Groovy Scripts ([`groovy-scripts/`](./groovy-scripts/))
-- [`01_json_to_xml_transform.groovy`](./groovy-scripts/01_json_to_xml_transform.groovy) — Converts incoming JSON purchase orders into structured XML using `JsonSlurper` and `MarkupBuilder`.
-- [`02_employee_delta_comparison.groovy`](./groovy-scripts/02_employee_delta_comparison.groovy) — Compares parallel employee snapshots to classify `NEW`, `INACTIVE`, and `ON_LEAVE` records.
-- [`03_dynamic_odata_filter_window.groovy`](./groovy-scripts/03_dynamic_odata_filter_window.groovy) — Builds dynamic UTC ISO-8601 `$filter` windows for scheduled 15-minute batch jobs and timestamped export filenames.
-- [`04_mpl_attachment_and_error_logger.groovy`](./groovy-scripts/04_mpl_attachment_and_error_logger.groovy) — Captures exception metadata, writes Message Processing Log (MPL) attachments, and builds structured alert JSON.
-- [`samples/`](./groovy-scripts/samples/) — Synthetic mock JSON payloads (`mock_order.json`, `mock_employees_prev.json`, `mock_employees_curr.json`).
+- [`01_json_to_xml_transform.groovy`](./groovy-scripts/01_json_to_xml_transform.groovy) — Converts incoming JSON orders into structured XML using `JsonSlurper` and `MarkupBuilder`.
+- [`02_employee_delta_comparison.groovy`](./groovy-scripts/02_employee_delta_comparison.groovy) — Compares two employee snapshots to classify `NEW`, `INACTIVE`, and `ON_LEAVE` records.
+- [`03_dynamic_odata_filter_window.groovy`](./groovy-scripts/03_dynamic_odata_filter_window.groovy) — Builds dynamic UTC ISO-8601 `$filter` windows for scheduled 15-minute batch jobs and timestamped filenames.
+- [`04_mpl_attachment_and_error_logger.groovy`](./groovy-scripts/04_mpl_attachment_and_error_logger.groovy) — Attaches error details to Message Processing Logs (MPL) and prepares alert JSON inside an Exception Subprocess.
+- [`samples/`](./groovy-scripts/samples/) — Mock JSON payloads ([`mock_order.json`](./groovy-scripts/samples/mock_order.json), [`mock_employees_prev.json`](./groovy-scripts/samples/mock_employees_prev.json), [`mock_employees_curr.json`](./groovy-scripts/samples/mock_employees_curr.json)).
 
 ### 2. XSLT Mappings ([`xslt-mappings/`](./xslt-mappings/))
-- [`01_strip_empty_nodes_and_namespaces.xsl`](./xslt-mappings/01_strip_empty_nodes_and_namespaces.xsl) — Removes empty leaf nodes and strips XML namespaces prior to downstream mapping.
-- [`02_group_accrual_lines_by_cost_center.xsl`](./xslt-mappings/02_group_accrual_lines_by_cost_center.xsl) — Aggregates financial accrual line items by `CostCenter` using XSLT 1.0 Muenchian grouping.
-- [`samples/mock_accrual_input.xml`](./xslt-mappings/samples/mock_accrual_input.xml) — Mock XML test input for XSLT validation.
+- [`01_strip_empty_nodes_and_namespaces.xsl`](./xslt-mappings/01_strip_empty_nodes_and_namespaces.xsl) — Removes empty XML tags and strips namespaces prior to Graphical Message Mapping.
+- [`02_flatten_nested_xml_for_csv.xsl`](./xslt-mappings/02_flatten_nested_xml_for_csv.xsl) — Flattens nested header + line-item XML into repeating `<Row>` elements ready for CPI's XML-to-CSV Converter.
+- [`03_filter_and_sort_accruals.xsl`](./xslt-mappings/03_filter_and_sort_accruals.xsl) — Filters out zero-amount lines, sorts records by `CostCenter` and `DocumentId`, and adds `RecordCount` & `TotalAmount`.
+- [`04_wrap_soap_envelope.xsl`](./xslt-mappings/04_wrap_soap_envelope.xsl) — Wraps a mapped XML payload inside a standard SOAP 1.1 Envelope.
+- [`samples/`](./xslt-mappings/samples/) — Mock XML test inputs ([`mock_accrual_input.xml`](./xslt-mappings/samples/mock_accrual_input.xml) and [`mock_nested_order.xml`](./xslt-mappings/samples/mock_nested_order.xml)).
 
-### 3. Enterprise Integration Patterns ([`integration-patterns/`](./integration-patterns/))
+### 3. Integration Pattern Notes ([`integration-patterns/`](./integration-patterns/))
 - [`01_multicast_join_gather.md`](./integration-patterns/01_multicast_join_gather.md) — Parallel Multicast -> Join -> Gather employee data comparison flow.
-- [`02_odata_pagination_to_cloud_storage.md`](./integration-patterns/02_odata_pagination_to_cloud_storage.md) — Scheduled OData delta polling with pagination, XSLT aggregation, and cloud storage export.
-- [`03_exception_subprocess_and_retry.md`](./integration-patterns/03_exception_subprocess_and_retry.md) — Exception Subprocess error handling, Data Store retry queues, and support alerting.
+- [`02_odata_pagination_to_cloud_storage.md`](./integration-patterns/02_odata_pagination_to_cloud_storage.md) — Scheduled OData extraction with pagination and cloud storage/SFTP export.
+- [`03_exception_subprocess_and_retry.md`](./integration-patterns/03_exception_subprocess_and_retry.md) — Exception Subprocess error handling, Data Store persistence, and support alerting.
 
-### 4. API Testing & Production Operations
-- [`postman/sap_cpi_oauth_odata_collection.json`](./postman/sap_cpi_oauth_odata_collection.json) — Postman v2.1 collection demonstrating OAuth 2.0 Client Credentials token retrieval and endpoint assertions.
-- [`postman/environment.template.json`](./postman/environment.template.json) — Sanitized Postman environment template with placeholder variables (no credentials stored).
-- [`CPI_PRODUCTION_RUNBOOK.md`](./CPI_PRODUCTION_RUNBOOK.md) — Production troubleshooting matrix for `401/403`, `429`, SFTP, SSL Keystore, and payload parsing failures.
+### 4. API Testing & Support Notes
+- [`postman/README.md`](./postman/README.md) — Guide to testing CPI HTTPS/SOAP endpoints and OData APIs in Postman.
+- [`postman/sap_cpi_oauth_odata_collection.json`](./postman/sap_cpi_oauth_odata_collection.json) — 4-request Postman collection (OAuth 2.0 token, JSON REST call, SOAP XML call, and OData GET check).
+- [`postman/environment.template.json`](./postman/environment.template.json) — Placeholder Postman environment template (no real credentials).
+- [`SUPPORT_NOTES.md`](./SUPPORT_NOTES.md) — Everyday troubleshooting checklist for `401/403`, SFTP, XML/JSON mapping, and timeout errors.
 
 ---
 
